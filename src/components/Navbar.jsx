@@ -12,7 +12,7 @@ const Navbar = () => {
 
   return (
     <header className="w-full py-3 bg-white shadow-sm relative z-50">
-      <div className="max-w-[90%] mx-auto flex justify-between items-center">
+      <div className="max-w-11/12 mx-auto flex justify-between items-center">
         <div className="flex items-center gap-3">
           <button
             onClick={toggleMenu}
