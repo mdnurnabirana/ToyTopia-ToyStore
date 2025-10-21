@@ -1,1 +1,43 @@
 @import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: #FFF5E4;       
+    --color-bg-secondary: #FFE3E1;    
+    --color-btn-primary: #FFB5A7;      
+    --color-btn-secondary: #FFD6A5;    
+    --color-text-primary: #333333;     
+    --color-text-secondary: #5A5A5A;   
+    --color-accent: #CDB4DB;    
+  }
+}
+
+@layer utilities {
+  .bg-primary {
+    background-color: var(--color-bg-primary);
+  }
+  .bg-secondary {
+    background-color: var(--color-bg-secondary);
+  }
+  .btn-primary {
+    background-color: var(--color-btn-primary);
+    color: var(--color-text-primary);
+  }
+  .btn-secondary {
+    background-color: var(--color-btn-secondary);
+    color: var(--color-text-primary);
+  }
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+  .accent {
+    color: var(--color-accent);
+  }
+}
