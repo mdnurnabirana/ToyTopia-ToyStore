@@ -1,14 +1,32 @@
-import banner1 from "../assets/Banner1.png";
-import banner2 from "../assets/Banner2.png";
-import banner3 from "../assets/Banner3.png";
+import slider1 from "../assets/slider1.png";
+import slider2 from "../assets/slider2.png";
+import slider3 from "../assets/slider3.png";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
 const Banner = () => {
+  const slides = [
+    {
+      image: slider1,
+      title: "Fun Has Unlimited Opportunities with Toy Topia",
+      desc: "A large selection of safe, fun-filled toys for both boys and girls.",
+    },
+    {
+      image: slider2,
+      title: "Playtime Perfection: Unleash Your Inner Child!",
+      desc: "An ideal playing companion for children of all ages.",
+    },
+    {
+      image: slider3,
+      title: "A World of Wonder Awaits: Explore Our Toys!",
+      desc: "Incredible toys that will astonish and delight children of all ages.",
+    },
+  ];
+
   return (
-    <div className="bg-secondary py-4 sm:py-0">
+    <div className="bg-secondary py-6 sm:py-0">
       <Swiper
         modules={[Autoplay, Pagination]}
         spaceBetween={30}
@@ -16,73 +34,28 @@ const Banner = () => {
         autoplay={{ delay: 5000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         loop
+        className="w-full"
       >
-        {/* Slide 1 */}
-        <SwiperSlide>
-          <div className="max-w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 items-center">
-            <div className="space-y-3 text-center md:text-left">
-              <h1 className="text-3xl md:text-5xl font-bold text-primary">
-                Fun Has Unlimited Opportunities
-              </h1>
-              <p className="text-gray-700">
-                Discover exciting toys that spark creativity and endless joy.
-              </p>
-              <button className="btn btn-primary px-6 py-2 rounded-lg mt-2 font-semibold">
-                Shop Now
-              </button>
+        {slides.map((slide, index) => (
+          <SwiperSlide key={index}>
+            <div
+              className="relative flex flex-col justify-center px-6 sm:px-10 lg:px-20 min-h-[80vh] bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: `url(${slide.image})` }}
+            >
+              <div className="max-w-2xl text-left">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-primary">
+                  {slide.title}
+                </h1>
+                <p className="text-lg sm:text-xl mb-6 text-secondary">
+                  {slide.desc}
+                </p>
+                <button className="btn-secondary text-white font-semibold py-2 px-6 rounded-full hover:btn-primary hover:cursor-pointer transition-all">
+                  Shop Now
+                </button>
+              </div>
             </div>
-            <img
-              className="w-full h-80 md:h-96 object-contain rounded-lg"
-              src={banner1}
-              alt="Toy Banner 1"
-            />
-          </div>
-        </SwiperSlide>
-
-        {/* Slide 2 */}
-        <SwiperSlide>
-          <div className="max-w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 items-center ">
-            <div className="space-y-3 text-center md:text-left">
-              <h1 className="text-3xl md:text-5xl font-bold text-primary">
-                Explore the Trending Toys
-              </h1>
-              <p className="text-gray-700">
-                From action figures to puzzles — find what every child dreams
-                of!
-              </p>
-              <button className="btn btn-primary px-6 py-2 rounded-lg mt-2 font-semibold">
-                Shop Now
-              </button>
-            </div>
-            <img
-              className="w-full h-80 md:h-96 object-cover rounded-lg"
-              src={banner2}
-              alt="Toy Banner 2"
-            />
-          </div>
-        </SwiperSlide>
-
-        {/* Slide 3 */}
-        <SwiperSlide>
-          <div className="max-w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2 items-center">
-            <div className="space-y-3 text-center md:text-left">
-              <h1 className="text-3xl md:text-5xl font-bold text-primary">
-                Bring Joy to Every Home
-              </h1>
-              <p className="text-gray-700">
-                Quality toys designed to inspire imagination and fun learning.
-              </p>
-              <button className="btn btn-primary px-6 py-2 rounded-lg mt-2 font-semibold">
-                Shop Now
-              </button>
-            </div>
-            <img
-              className="w-full h-80 md:h-96 object-cover rounded-lg"
-              src={banner3}
-              alt="Toy Banner 3"
-            />
-          </div>
-        </SwiperSlide>
+          </SwiperSlide>
+        ))}
       </Swiper>
     </div>
   );
