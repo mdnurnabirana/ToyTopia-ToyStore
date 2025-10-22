@@ -26,7 +26,7 @@ const Banner = () => {
   ];
 
   return (
-    <div className="bg-secondary py-6 sm:py-0">
+    <div className="bg-secondary">
       <Swiper
         modules={[Autoplay, Pagination]}
         spaceBetween={30}
@@ -39,17 +39,27 @@ const Banner = () => {
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div
-              className="relative flex flex-col justify-center px-6 sm:px-10 lg:px-20 min-h-[80vh] bg-cover bg-center bg-no-repeat"
+              className="relative flex flex-col justify-center px-6 sm:px-10 lg:px-20 min-h-[70vh] bg-cover bg-center bg-no-repeat"
               style={{ backgroundImage: `url(${slide.image})` }}
             >
-              <div className="max-w-2xl text-left">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-primary">
+              <div className="absolute inset-0 bg-white/70 sm:bg-transparent"></div>
+
+              <div
+                className="relative z-10 flex flex-col 
+                           items-center sm:items-start justify-center 
+                           text-center sm:text-left 
+                           max-w-2xl mx-auto sm:mx-0"
+              >
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 text-primary leading-tight drop-shadow-sm">
                   {slide.title}
                 </h1>
-                <p className="text-lg sm:text-xl mb-6 text-secondary">
+                <p className="text-base sm:text-lg lg:text-xl mb-6 text-secondary max-w-md">
                   {slide.desc}
                 </p>
-                <button className="btn-secondary text-white font-semibold py-2 px-6 rounded-full hover:btn-primary hover:cursor-pointer transition-all">
+
+                <button
+                  className="btn-secondary font-semibold py-2 px-8 rounded-full transition-all duration-300 hover:bg-[var(--color-btn-primary)] hover:scale-105 hover:shadow-md"
+                >
                   Shop Now
                 </button>
               </div>
