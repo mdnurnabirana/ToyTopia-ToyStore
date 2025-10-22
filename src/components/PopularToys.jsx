@@ -18,7 +18,7 @@ const PopularToys = () => {
         ToyTopia's Popluar Toys
       </h1>
       <Suspense fallback={<Loading></Loading>}>
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {
                 newToyData.map((toy, index) => {
                     return <ToysCard key={index} toy={toy}></ToysCard>
