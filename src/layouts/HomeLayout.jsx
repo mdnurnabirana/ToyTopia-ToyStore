@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar';
 import Banner from '../components/Banner';
 import PopularToys from '../components/PopularToys';
 import FeaturedProduct from '../components/FeaturedProduct';
+import FAQ from '../components/FAQ';
 
 const HomeLayout = () => {
   return (
@@ -14,6 +15,7 @@ const HomeLayout = () => {
         <Banner />
         <PopularToys />
         <FeaturedProduct />
+        <FAQ/>
       </main>
     </>
   );
