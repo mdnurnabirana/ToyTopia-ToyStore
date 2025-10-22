@@ -58,7 +58,7 @@ const Banner = () => {
                 </p>
 
                 <button
-                  className="btn-secondary font-semibold py-2 px-8 rounded-full transition-all duration-300 hover:bg-[var(--color-btn-primary)] hover:scale-105 hover:shadow-md"
+                  className="btn-secondary font-semibold py-2 px-8 rounded-full transition-all duration-300 hover:bg-[var(--color-btn-primary)] hover:scale-102 hover:shadow-md"
                 >
                   Shop Now
                 </button>
