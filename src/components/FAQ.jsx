@@ -33,7 +33,7 @@ const FAQ = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto mt-20 px-5">
+    <div className="max-w-11/12 mx-auto mt-20 p-5">
       <h1 className="text-center font-bold text-4xl sm:text-5xl mb-10 text-primary">
         Frequently Asked Questions
       </h1>
