@@ -21,6 +21,7 @@ const Login = () => {
         className="flex flex-col bg-primary p-8 rounded-2xl shadow-lg gap-6 w-full max-w-md"
         onSubmit={(e) => e.preventDefault()}
       >
+        {/* Email */}
         <input
           className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
           type="email"
