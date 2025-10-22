@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import Navbar from '../components/Navbar';
 import Banner from '../components/Banner';
+import PopularToys from '../components/PopularToys';
 
 const HomeLayout = () => {
   return (
@@ -10,7 +11,7 @@ const HomeLayout = () => {
       </header>
       <main className="text-primary min-h-screen">
         <Banner />
-        {/* <Outlet /> */}
+        <PopularToys />
       </main>
     </>
   );

@@ -5,8 +5,8 @@
     "sellerName": "Toy World",
     "sellerEmail": "support@toyworld.com",
     "price": 230.00,
-    "rating": 4.8,
-    "availableQuantity": 50,
+    "rating": 4.2,
+    "availableQuantity": 9,
     "description": "A soft, fluffy animal that makes kids feel cozy and warm. An elephant plush toy offers both physical and emotional comfort due to its soft touch and charming features. A soft elephant personifies the ageless charm and affection that plush toys provide, whether it's as a playmate, a sleeping companion, or a source of solace during trying times.",
     "pictureURL": "https://i.postimg.cc/GtgKXSSC/Baby-Elephant.png",
     "subCategory": "Plush Toys"
@@ -66,7 +66,7 @@
     "sellerEmail": "support@toyworld.com",
     "price": 310.00,
     "rating": 4.7,
-    "availableQuantity": 25,
+    "availableQuantity": 0,
     "description": "A magical plush toy with a fairy-like charm. The Fairy Tooth Demon plush inspires imaginative storytelling and adds whimsy to any toy collection.",
     "pictureURL": "https://i.postimg.cc/h4224f4V/Fairy-Tooth-Demon.png",
     "subCategory": "Soft Toys"
