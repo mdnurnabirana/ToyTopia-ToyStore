@@ -13,7 +13,6 @@ const Profile = () => {
   });
   const [error, setError] = useState("");
 
-  // Check if logged in via Google
   const isGoogleUser = user.providerData.some(
     (provider) => provider.providerId === "google.com"
   );
@@ -50,7 +49,7 @@ const Profile = () => {
   return (
     <>
       <title>ToyTopia - User Profile</title>
-      <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 min-h-100">
         <div className="flex flex-col items-center">
           <img
             src={user.photoURL}
@@ -60,7 +59,7 @@ const Profile = () => {
           {!isEditing && (
             <button
               onClick={() => setIsEditing(true)}
-              className="btn-primary mt-2 px-4 py-2 rounded-full"
+              className="font-semibold btn-primary mt-2 px-4 py-2 rounded-full shadow-sm"
             >
               Edit Profile
             </button>
@@ -134,7 +133,7 @@ const Profile = () => {
               <div className="flex gap-4 mt-2">
                 <button
                   type="submit"
-                  className="btn-primary px-4 py-2 rounded-full"
+                  className="font-semibold shadow-sm btn-primary px-4 py-2 rounded-full"
                 >
                   Save Changes
                 </button>
@@ -150,7 +149,7 @@ const Profile = () => {
                       password: "",
                     });
                   }}
-                  className="btn-secondary px-4 py-2 rounded-full"
+                  className="btn-secondary px-4 py-2 rounded-full font-semibold shadow-sm"
                 >
                   Cancel
                 </button>
