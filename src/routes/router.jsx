@@ -9,6 +9,7 @@ import SecondLayout from "../layouts/SecondLayout";
 import Profile from "../pages/Profile";
 import Loading from "../components/Loading";
 import AllApps from "../pages/AllApps";
+import ToyDetail from "../pages/ToyDetail";
 
 const router = createBrowserRouter([
   {
@@ -37,6 +38,15 @@ const router = createBrowserRouter([
         hydrateFallbackElement: <Loading></Loading>,
         element: <AllApps></AllApps>
       },
+      {
+        path: "toy-detail/:id",
+         loader: async () => {
+          const res = await fetch("/toys.json");
+          return res.json();
+        },
+        hydrateFallbackElement: <Loading></Loading>,
+        element: <ToyDetail />
+      }
     ],
   },
   {

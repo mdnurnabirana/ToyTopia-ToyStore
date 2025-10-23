@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 const ToysCard = ({ toy }) => {
   const {
+    toyId,
     toyName,
     price,
     description,
@@ -57,7 +58,7 @@ const ToysCard = ({ toy }) => {
       <p className="font-regular text-secondary text-sm mt-2">
         {preview}{" "}
         {words.length > previewWords && (
-          <Link className="text-secondary underline underline-offset-4">
+          <Link to={`/private/toy-detail/${toy.toyId}`} className="text-secondary underline underline-offset-4">
             View More
           </Link>
         )}

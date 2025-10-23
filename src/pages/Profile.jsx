@@ -48,122 +48,130 @@ const Profile = () => {
   };
 
   return (
-    <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="flex flex-col items-center">
-        <img
-          src={user.photoURL}
-          alt={user.displayName}
-          className="w-32 h-32 rounded-full border-2 border-secondary mb-4"
-        />
-        {!isEditing && (
-          <button
-            onClick={() => setIsEditing(true)}
-            className="btn-primary mt-2 px-4 py-2 rounded-full"
-          >
-            Edit Profile
-          </button>
-        )}
-      </div>
+    <>
+      <title>ToyTopia - User Profile</title>
+      <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex flex-col items-center">
+          <img
+            src={user.photoURL}
+            alt={user.displayName}
+            className="w-32 h-32 rounded-full border-2 border-secondary mb-4"
+          />
+          {!isEditing && (
+            <button
+              onClick={() => setIsEditing(true)}
+              className="btn-primary mt-2 px-4 py-2 rounded-full"
+            >
+              Edit Profile
+            </button>
+          )}
+        </div>
 
-      <div className="md:col-span-2">
-        {isEditing ? (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-secondary font-semibold">
-                Name:
-              </label>
-              <input
-                type="text"
-                name="displayName"
-                value={formData.displayName}
-                onChange={handleChange}
-                className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
-                required
-              />
+        <div className="md:col-span-2">
+          {isEditing ? (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-secondary font-semibold">
+                  Name:
+                </label>
+                <input
+                  type="text"
+                  name="displayName"
+                  value={formData.displayName}
+                  onChange={handleChange}
+                  className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-secondary font-semibold">
+                  Photo URL:
+                </label>
+                <input
+                  type="text"
+                  name="photoURL"
+                  value={formData.photoURL}
+                  onChange={handleChange}
+                  className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
+                />
+              </div>
+
+              {!isGoogleUser && (
+                <>
+                  <div>
+                    <label className="block text-secondary font-semibold">
+                      Email:
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-secondary font-semibold">
+                      Password:
+                    </label>
+                    <input
+                      type="password"
+                      name="password"
+                      value={formData.password}
+                      onChange={handleChange}
+                      className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
+                      placeholder="Leave blank to keep current password"
+                    />
+                  </div>
+                </>
+              )}
+
+              {error && <p className="text-red-500">{error}</p>}
+
+              <div className="flex gap-4 mt-2">
+                <button
+                  type="submit"
+                  className="btn-primary px-4 py-2 rounded-full"
+                >
+                  Save Changes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsEditing(false);
+                    setError("");
+                    setFormData({
+                      displayName: user.displayName || "",
+                      photoURL: user.photoURL || "",
+                      email: user.email || "",
+                      password: "",
+                    });
+                  }}
+                  className="btn-secondary px-4 py-2 rounded-full"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="space-y-2">
+              <h1 className="text-xl text-secondary font-semibold">
+                Name: {user.displayName}
+              </h1>
+              <h2 className="text-lg text-secondary line-clamp-1">
+                Email: {user.email}
+              </h2>
+              <h3 className="text-lg text-secondary">
+                Photo URL: {user.photoURL}
+              </h3>
             </div>
-
-            <div>
-              <label className="block text-secondary font-semibold">
-                Photo URL:
-              </label>
-              <input
-                type="text"
-                name="photoURL"
-                value={formData.photoURL}
-                onChange={handleChange}
-                className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
-              />
-            </div>
-
-            {!isGoogleUser && (
-              <>
-                <div>
-                  <label className="block text-secondary font-semibold">
-                    Email:
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-secondary font-semibold">
-                    Password:
-                  </label>
-                  <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    className="w-full border p-2 rounded mt-1 bg-secondary text-primary"
-                    placeholder="Leave blank to keep current password"
-                  />
-                </div>
-              </>
-            )}
-
-            {error && <p className="text-red-500">{error}</p>}
-
-            <div className="flex gap-4 mt-2">
-              <button type="submit" className="btn-primary px-4 py-2 rounded-full">
-                Save Changes
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsEditing(false);
-                  setError("");
-                  setFormData({
-                    displayName: user.displayName || "",
-                    photoURL: user.photoURL || "",
-                    email: user.email || "",
-                    password: "",
-                  });
-                }}
-                className="btn-secondary px-4 py-2 rounded-full"
-              >
-                Cancel
-              </button>
-            </div>
-          </form>
-        ) : (
-          <div className="space-y-2">
-            <h1 className="text-xl text-secondary font-semibold">
-              Name: {user.displayName}
-            </h1>
-            <h2 className="text-lg text-secondary line-clamp-1">Email: {user.email}</h2>
-            <h3 className="text-lg text-secondary">
-              Photo URL: {user.photoURL}
-            </h3>
-          </div>
-        )}
-      </div>
-    </section>
+          )}
+        </div>
+      </section>
+    </>
   );
 };
 
