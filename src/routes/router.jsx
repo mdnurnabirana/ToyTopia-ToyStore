@@ -10,6 +10,7 @@ import Profile from "../pages/Profile";
 import Loading from "../components/Loading";
 import AllApps from "../pages/AllApps";
 import ToyDetail from "../pages/ToyDetail";
+import ForgetPassword from "../pages/ForgetPassword";
 
 const router = createBrowserRouter([
   {
@@ -61,6 +62,10 @@ const router = createBrowserRouter([
         path: "register",
         Component: Register,
       },
+      {
+        path: "forget-password",
+        Component: ForgetPassword
+      }
     ],
   },
 ]);

@@ -10,8 +10,10 @@ import {
   signInWithPopup,
   updateEmail,
   updatePassword,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 import { app } from "../firebase/firebase.config";
+import { toast } from "react-toastify";
 
 export const AuthContext = createContext();
 const auth = getAuth(app);
@@ -74,7 +76,6 @@ const AuthProvider = ({ children }) => {
     }
 
     return Promise.all(promises).then(() => {
-      // Update local user state (optional)
       return { ...user };
     });
   };
@@ -92,6 +93,10 @@ const AuthProvider = ({ children }) => {
     return () => unsubscribe();
   }, []);
 
+  const resetPassword = (email) => {
+    return sendPasswordResetEmail(auth, email);
+  };
+
   const authInfo = {
     user,
     setUser,
@@ -101,6 +106,7 @@ const AuthProvider = ({ children }) => {
     signInUser,
     logOut,
     signInWithGoogle,
+    resetPassword
   };
 
   return (

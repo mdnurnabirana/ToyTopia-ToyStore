@@ -95,7 +95,7 @@ const Login = () => {
 
           <div className="text-right">
             <Link
-              to="/forget-password"
+              to="/auth/forget-password"
               className="text-sm text-blue-600 hover:underline"
             >
               Forgot Password?
