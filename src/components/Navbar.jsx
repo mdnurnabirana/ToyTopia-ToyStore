@@ -13,7 +13,7 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  const { user, logOut } = use(AuthContext);
+  const { user, logOut, loading } = use(AuthContext);
 
   const handleLogout = () => {
     logOut()
@@ -65,13 +65,15 @@ const Navbar = () => {
         <div className="flex items-center gap-3 relative">
           {user ? (
             <>
-              {/* Avatar with tooltip */}
               <div className="relative group">
-                <img
-                  src={user.photoURL || avatar}
-                  alt={user.displayName || "User"}
-                  className="w-10 h-10 rounded-full outline-2 outline-offset-2 outline-amber-200 object-cover cursor-pointer"
-                />
+                {!loading && (
+                  <img
+                    src={user?.photoURL || avatar}
+                    alt={user.displayName || "User"}
+                    onError={(e) => (e.currentTarget.src = avatar)}
+                    className="w-10 h-10 rounded-full outline-2 outline-offset-2 outline-amber-200 object-cover cursor-pointer"
+                  />
+                )}
                 <span
                   className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2
              bg-primary text-primary px-2 py-1 rounded shadow-lg text-sm opacity-0

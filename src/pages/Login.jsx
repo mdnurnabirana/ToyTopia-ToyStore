@@ -6,7 +6,7 @@ import { AuthContext } from "../provider/AuthProvider";
 import { toast } from "react-toastify";
 
 const Login = () => {
-  const { signInUser } = use(AuthContext);
+  const { signInUser, signInWithGoogle } = use(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -32,8 +32,15 @@ const Login = () => {
             ? "Incorrect password. Try again."
             : "Something went wrong. Please try again.";
         setErrorMsg(msg);
-        toast.error(msg);
+        toast.error(errorMsg);
       });
+  };
+
+  const handleGoogleSignin = (e) => {
+    e.preventDefault();
+    signInWithGoogle()
+      .then((result) => toast.success(result.user))
+      .catch((err) => toast.error(err));
   };
 
   return (
@@ -97,8 +104,8 @@ const Login = () => {
           Login Now
         </button>
 
-        <button
-          type="button"
+        <button onClick={handleGoogleSignin}
+          type="submit"
           className="flex justify-center items-center gap-2 border border-gray-300 rounded-full py-2 hover:bg-gray-100 transition-all"
         >
           <img
@@ -106,7 +113,11 @@ const Login = () => {
             alt="Google Logo"
             className="h-5 w-5"
           />
-          <span className="text-primary font-medium">Login with Google</span>
+          <span
+            className="text-primary font-medium"
+          >
+            Login with Google
+          </span>
         </button>
 
         <p className="text-center text-secondary text-sm">
