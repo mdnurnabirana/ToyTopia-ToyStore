@@ -1,9 +1,11 @@
-import { Outlet } from 'react-router';
-import Navbar from '../components/Navbar';
-import Banner from '../components/Banner';
-import PopularToys from '../components/PopularToys';
-import FeaturedProduct from '../components/FeaturedProduct';
-import FAQ from '../components/FAQ';
+import { Outlet } from "react-router";
+import Navbar from "../components/Navbar";
+import Banner from "../components/Banner";
+import PopularToys from "../components/PopularToys";
+import FeaturedProduct from "../components/FeaturedProduct";
+import FAQ from "../components/FAQ";
+import { Suspense } from "react";
+import Loading from "../components/Loading";
 
 const HomeLayout = () => {
   return (
@@ -13,9 +15,11 @@ const HomeLayout = () => {
       </header>
       <main className="text-primary min-h-screen">
         <Banner />
-        <PopularToys />
+        <Suspense fallback={<Loading />}>
+          <PopularToys />
+        </Suspense>
         <FeaturedProduct />
-        <FAQ/>
+        <FAQ />
       </main>
     </>
   );

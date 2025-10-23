@@ -1,5 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
-import Loading from "./Loading";
+import { useEffect, useState } from "react";
 import ToysCard from "./ToysCard";
 
 const PopularToys = () => {
@@ -17,15 +16,11 @@ const PopularToys = () => {
       <h1 className="text-center font-bold text-5xl mb-10">
         ToyTopia's Popluar Toys
       </h1>
-      <Suspense fallback={<Loading></Loading>}>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {
-                newToyData.map((toy, index) => {
-                    return <ToysCard key={index} toy={toy}></ToysCard>
-                })
-            }
-        </div>
-      </Suspense>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {newToyData.map((toy, index) => {
+          return <ToysCard key={index} toy={toy}></ToysCard>;
+        })}
+      </div>
     </div>
   );
 };

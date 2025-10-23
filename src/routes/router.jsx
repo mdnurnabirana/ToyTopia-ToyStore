@@ -7,7 +7,8 @@ import AuthLayout from "../layouts/AuthLayout";
 import PrivateRoute from "../privateRoute/PrivateRoute";
 import SecondLayout from "../layouts/SecondLayout";
 import Profile from "../pages/Profile";
-
+import Loading from "../components/Loading";
+import AllApps from "../pages/AllApps";
 
 const router = createBrowserRouter([
   {
@@ -25,13 +26,18 @@ const router = createBrowserRouter([
     children: [
       {
         path: "profile",
-        element: <Profile /> 
+        element: <Profile />,
       },
       {
-        path: "about",
-        element: <h1>About</h1>
-      }
-    ]
+        path: "all-toys",
+        loader: async () => {
+          const res = await fetch("/toys.json");
+          return res.json();
+        },
+        hydrateFallbackElement: <Loading></Loading>,
+        element: <AllApps></AllApps>
+      },
+    ],
   },
   {
     path: "/auth",
