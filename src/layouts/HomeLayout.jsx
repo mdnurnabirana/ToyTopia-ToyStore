@@ -6,6 +6,7 @@ import FeaturedProduct from "../components/FeaturedProduct";
 import FAQ from "../components/FAQ";
 import { Suspense } from "react";
 import Loading from "../components/Loading";
+import Footer from "../components/Footer";
 
 const HomeLayout = () => {
   return (
@@ -20,6 +21,7 @@ const HomeLayout = () => {
         </Suspense>
         <FeaturedProduct />
         <FAQ />
+        <Footer />
       </main>
     </>
   );

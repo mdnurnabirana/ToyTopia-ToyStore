@@ -1,5 +1,5 @@
 import { use, useState } from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { FaRegUser } from "react-icons/fa";
 import { FiMenu } from "react-icons/fi";
 import { RxCross1 } from "react-icons/rx";
@@ -44,27 +44,43 @@ const Navbar = () => {
               />
             )}
           </button>
-
-          <figure>
-            <img src={logo} alt="ToyTopia Logo" className="h-14" />
-          </figure>
+          <Link to="/">
+            <figure>
+              <img src={logo} alt="ToyTopia Logo" className="h-14" />
+            </figure>
+          </Link>
         </div>
 
         <nav className="hidden sm:flex gap-8 font-semibold text-primary list-none">
           <li>
-            <NavLink to="/" className={({ isActive }) =>
-              isActive ? "text-[#FFB5A7]" : "text-primary"
-            }>Home</NavLink>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                isActive ? "text-[#FFB5A7]" : "text-primary"
+              }
+            >
+              Home
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/private/all-toys" className={({ isActive }) =>
-              isActive ? "text-[#FFB5A7]" : "text-primary"
-            }>All Toys</NavLink>
+            <NavLink
+              to="/private/all-toys"
+              className={({ isActive }) =>
+                isActive ? "text-[#FFB5A7]" : "text-primary"
+              }
+            >
+              All Toys
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/private/profile" className={({ isActive }) =>
-              isActive ? "text-[#FFB5A7]" : "text-primary"
-            }>My Profile</NavLink>
+            <NavLink
+              to="/private/profile"
+              className={({ isActive }) =>
+                isActive ? "text-[#FFB5A7]" : "text-primary"
+              }
+            >
+              My Profile
+            </NavLink>
           </li>
         </nav>
 
