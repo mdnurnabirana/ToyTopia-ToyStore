@@ -53,7 +53,7 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           <FaRegUser size={24} className="text-accent" />
           <NavLink
-            to="/login"
+            to="/auth/login"
             className="px-4 py-2 btn-secondary rounded-lg font-semibold shadow"
           >
             Login

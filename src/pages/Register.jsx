@@ -1,10 +1,69 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import logo from "../assets/ToyTopiaLogo.png";
+import { AuthContext } from "../provider/AuthProvider";
+import { toast } from "react-toastify";
+import { updateProfile } from "firebase/auth";
 
 const Register = () => {
+  const { createUser } = useContext(AuthContext);
+  const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+  const handleSignUp = (e) => {
+    e.preventDefault();
+    setError("");
+
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const photo = form.photo.value;
+    const password = form.password.value;
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters long.");
+      toast.error("Password must be at least 6 characters long.");
+      return;
+    }
+    if (!/[A-Z]/.test(password)) {
+      setError("Password must include at least one uppercase letter.");
+      toast.error("Password must include at least one uppercase letter.");
+      return;
+    }
+    if (!/[a-z]/.test(password)) {
+      setError("Password must include at least one lowercase letter.");
+      toast.error("Password must include at least one lowercase letter.");
+      return;
+    }
+
+    createUser(email, password)
+      .then((result) => {
+        const user = result.user;
+
+        updateProfile(user, {
+          displayName: name,
+          photoURL: photo,
+        })
+          .then(() => {
+            toast.success("Registration Successful!");
+            form.reset();
+          })
+          .catch(() => {
+            toast.error("Profile update failed. Try again!");
+          });
+      })
+      .catch((error) => {
+        if (error.code === "auth/email-already-in-use") {
+          toast.error("This email is already registered. Try logging in!");
+        } else if (error.code === "auth/invalid-email") {
+          toast.error("Invalid email format.");
+        } else {
+          toast.error("Something went wrong. Please try again.");
+        }
+        setError(error.message);
+      });
+  };
 
   return (
     <div className="max-w-11/12 mx-auto min-h-screen flex flex-col justify-center items-center">
@@ -19,38 +78,38 @@ const Register = () => {
 
       <form
         className="flex flex-col bg-primary p-8 rounded-2xl shadow-lg gap-6 w-full max-w-md"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleSignUp}
       >
-        {/* Name */}
         <input
           className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
           type="text"
           placeholder="Full Name"
           required
+          name="name"
         />
 
-        {/* Email */}
         <input
           className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
           type="email"
           placeholder="Your Email"
           required
+          name="email"
         />
 
-        {/* Photo URL */}
         <input
           className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
           type="text"
           placeholder="Photo URL"
+          name="photo"
         />
 
-        {/* Password */}
         <div className="relative">
           <input
             className="outline-none border-b-2 border-gray-400 bg-transparent p-2 w-full text-primary placeholder:text-gray-500"
             type={showPassword ? "text" : "password"}
             placeholder="Password"
             required
+            name="password"
           />
           <button
             type="button"
@@ -65,7 +124,6 @@ const Register = () => {
           </button>
         </div>
 
-        {/* Register Button */}
         <button
           type="submit"
           className="btn-secondary text-white font-semibold py-2 px-6 rounded-full hover:bg-[var(--color-btn-primary)] transition-all"
@@ -73,24 +131,12 @@ const Register = () => {
           Register
         </button>
 
-        {/* Google Login */}
-        <button
-          type="button"
-          className="flex justify-center items-center gap-2 border border-gray-300 rounded-full py-2 hover:bg-gray-100 transition-all"
-        >
-          <img
-            src="https://www.svgrepo.com/show/475656/google-color.svg"
-            alt="Google Logo"
-            className="h-5 w-5"
-          />
-          <span className="text-primary font-medium">Continue with Google</span>
-        </button>
+        {error && <p className="text-red-600 text-center text-sm">{error}</p>}
 
-        {/* Login Redirect */}
         <p className="text-center text-secondary text-sm">
           Already have an account?{" "}
           <Link
-            to="/login"
+            to="/auth/login"
             className="text-blue-600 font-semibold hover:underline"
           >
             Login Now

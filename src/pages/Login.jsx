@@ -80,7 +80,7 @@ const Login = () => {
         <p className="text-center text-secondary text-sm">
           Don’t have an account?{" "}
           <Link
-            to="/register"
+            to="/auth/register"
             className="text-blue-600 font-semibold hover:underline"
           >
             Register Now
