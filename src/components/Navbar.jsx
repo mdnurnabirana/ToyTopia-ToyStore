@@ -1,15 +1,27 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { NavLink } from "react-router";
 import { FaRegUser } from "react-icons/fa";
 import { FiMenu } from "react-icons/fi";
 import { RxCross1 } from "react-icons/rx";
 import logo from "../assets/ToyTopiaLogo.png";
+import { AuthContext } from "../provider/AuthProvider";
+import { toast } from "react-toastify";
+import avatar from "../assets/avatar.png";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
+  const { user, logOut } = use(AuthContext);
+
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        toast.success("User logged out");
+      })
+      .catch((err) => toast.error(err));
+  };
   return (
     <header className="w-full py-3 bg-white shadow-sm relative z-50">
       <div className="max-w-11/12 mx-auto flex justify-between items-center">
@@ -50,14 +62,41 @@ const Navbar = () => {
           </li>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <FaRegUser size={24} className="text-accent" />
-          <NavLink
-            to="/auth/login"
-            className="px-4 py-2 btn-secondary rounded-lg font-semibold shadow"
-          >
-            Login
-          </NavLink>
+        <div className="flex items-center gap-3 relative">
+          {user ? (
+            <>
+              {/* Avatar with tooltip */}
+              <div className="relative group">
+                <img
+                  src={user.photoURL || avatar}
+                  alt={user.displayName || "User"}
+                  className="w-10 h-10 rounded-full outline-2 outline-offset-2 outline-amber-200 object-cover cursor-pointer"
+                />
+                <span
+                  className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2
+             bg-primary text-primary px-2 py-1 rounded shadow-lg text-sm opacity-0
+             group-hover:opacity-100 transition-opacity whitespace-nowrap"
+                >
+                  {user.displayName || "User"}
+                </span>
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2 btn-secondary rounded-lg font-semibold shadow hover:bg-[var(--color-btn-primary)] transition-all"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <NavLink
+              to="/auth/login"
+              className="flex items-center gap-2 px-4 py-2 btn-secondary rounded-lg font-semibold shadow"
+            >
+              <FaRegUser size={24} className="text-accent" />
+              Login
+            </NavLink>
+          )}
         </div>
       </div>
 

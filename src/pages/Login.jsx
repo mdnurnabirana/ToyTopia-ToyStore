@@ -1,10 +1,40 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { Link } from "react-router";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import logo from "../assets/ToyTopiaLogo.png";
+import { AuthContext } from "../provider/AuthProvider";
+import { toast } from "react-toastify";
 
 const Login = () => {
+  const { signInUser } = use(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    signInUser(email, password)
+      .then((result) => {
+        toast.success(`Welcome back, ${result.user.displayName || "User"}!`);
+        form.reset();
+      })
+      .catch((error) => {
+        const msg =
+          error.code === "auth/invalid-email"
+            ? "Invalid email format."
+            : error.code === "auth/user-not-found"
+            ? "No account found with this email."
+            : error.code === "auth/wrong-password"
+            ? "Incorrect password. Try again."
+            : "Something went wrong. Please try again.";
+        setErrorMsg(msg);
+        toast.error(msg);
+      });
+  };
 
   return (
     <div className="max-w-11/12 mx-auto min-h-screen flex flex-col justify-center items-center">
@@ -19,7 +49,7 @@ const Login = () => {
 
       <form
         className="flex flex-col bg-primary p-8 rounded-2xl shadow-lg gap-6 w-full max-w-md"
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={handleLogin}
       >
         {/* Email */}
         <input
@@ -27,6 +57,7 @@ const Login = () => {
           type="email"
           placeholder="Your Email"
           required
+          name="email"
         />
 
         <div className="relative">
@@ -35,6 +66,7 @@ const Login = () => {
             type={showPassword ? "text" : "password"}
             placeholder="Your Password"
             required
+            name="password"
           />
           <button
             type="button"
