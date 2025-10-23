@@ -8,6 +8,8 @@ import {
   updateProfile,
   GoogleAuthProvider,
   signInWithPopup,
+  updateEmail,
+  updatePassword,
 } from "firebase/auth";
 import { app } from "../firebase/firebase.config";
 
@@ -34,11 +36,46 @@ const AuthProvider = ({ children }) => {
     return signOut(auth);
   };
 
-  const updateUserProfile = (name, photoURL) => {
-    if (!auth.currentUser) return;
-    return updateProfile(auth.currentUser, {
-      displayName: name,
-      photoURL: photoURL,
+  // const updateUserProfile = (name, photoURL) => {
+  //   if (!auth.currentUser) return;
+  //   return updateProfile(auth.currentUser, {
+  //     displayName: name,
+  //     photoURL: photoURL,
+  //   });
+  // };
+
+  const updateUserProfile = async ({
+    displayName,
+    photoURL,
+    email,
+    password,
+  }) => {
+    if (!auth.currentUser)
+      return Promise.reject(new Error("No user logged in"));
+
+    const user = auth.currentUser;
+    const isGoogleUser = user.providerData.some(
+      (provider) => provider.providerId === "google.com"
+    );
+
+    const promises = [];
+
+    if (displayName || photoURL) {
+      promises.push(updateProfile(user, { displayName, photoURL }));
+    }
+
+    if (!isGoogleUser) {
+      if (email && email !== user.email) {
+        promises.push(updateEmail(user, email));
+      }
+      if (password) {
+        promises.push(updatePassword(user, password));
+      }
+    }
+
+    return Promise.all(promises).then(() => {
+      // Update local user state (optional)
+      return { ...user };
     });
   };
 
@@ -63,7 +100,7 @@ const AuthProvider = ({ children }) => {
     updateUserProfile,
     signInUser,
     logOut,
-    signInWithGoogle, 
+    signInWithGoogle,
   };
 
   return (

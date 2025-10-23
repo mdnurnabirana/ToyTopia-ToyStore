@@ -55,10 +55,10 @@ const Navbar = () => {
             <NavLink to="/">Home</NavLink>
           </li>
           <li>
-            <NavLink to="/about">About</NavLink>
+            <NavLink to="/private/about">About</NavLink>
           </li>
           <li>
-            <NavLink to="/profile">My Profile</NavLink>
+            <NavLink to="/private/profile">My Profile</NavLink>
           </li>
         </nav>
 
@@ -115,12 +115,12 @@ const Navbar = () => {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/about" onClick={toggleMenu}>
+          <NavLink to="/private/about" onClick={toggleMenu}>
             About
           </NavLink>
         </li>
         <li>
-          <NavLink to="/profile" onClick={toggleMenu}>
+          <NavLink to="/private/profile" onClick={toggleMenu}>
             My Profile
           </NavLink>
         </li>

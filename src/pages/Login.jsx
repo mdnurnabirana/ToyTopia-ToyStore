@@ -22,7 +22,7 @@ const Login = () => {
     signInUser(email, password)
       .then((result) => {
         toast.success(`Welcome back, ${result.user.displayName || "User"}!`);
-        navigate(location.state);
+        navigate(location.state || "/");
         form.reset();
       })
       .catch((error) => {
@@ -42,7 +42,7 @@ const Login = () => {
   const handleGoogleSignin = (e) => {
     e.preventDefault();
     signInWithGoogle()
-      .then((result) => {toast.success(result.user); navigate(location.state); })
+      .then((result) => {toast.success(result.user); navigate(location.state || "/"); })
       .catch((err) => toast.error(err));
   };
 

@@ -5,7 +5,9 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AuthLayout from "../layouts/AuthLayout";
 import PrivateRoute from "../privateRoute/PrivateRoute";
+import SecondLayout from "../layouts/SecondLayout";
 import Profile from "../pages/Profile";
+
 
 const router = createBrowserRouter([
   {
@@ -14,23 +16,33 @@ const router = createBrowserRouter([
     errorElement: <Error></Error>,
   },
   {
-    path: "/profile",
+    path: "/private",
     element: (
       <PrivateRoute>
-        <Profile />
+        <SecondLayout />
       </PrivateRoute>
     ),
+    children: [
+      {
+        path: "profile",
+        element: <Profile /> 
+      },
+      {
+        path: "about",
+        element: <h1>About</h1>
+      }
+    ]
   },
   {
     path: "/auth",
     Component: AuthLayout,
     children: [
       {
-        path: "/auth/login",
+        path: "login",
         Component: Login,
       },
       {
-        path: "/auth/register",
+        path: "register",
         Component: Register,
       },
     ],

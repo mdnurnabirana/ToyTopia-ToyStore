@@ -3,7 +3,7 @@ import { RotatingLines } from "react-loader-spinner";
 
 const Loading = () => {
   return (
-    <div className="flex justify-center items-center">
+    <div className="flex justify-center items-center min-h-screen">
       <RotatingLines
         visible={true}
         height="96"
