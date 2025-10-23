@@ -8,10 +8,10 @@ const Footer = () => {
     <footer className="bg-primary text-primary mt-10">
       <div className="max-w-11/12 mx-auto py-10 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="flex flex-col items-start space-y-3">
-          <Link to="/">
+          <Link to="/" className="mx-auto sm:mx-0">
             <img src={logo} alt="ToyTopia Logo" className="h-20 w-auto mb-2" />
           </Link>
-          <p className="text-secondary text-sm">
+          <p className="text-secondary text-center sm:text-left text-sm">
             ToyTopia is an interactive toy marketplace project that brings joy
             to kids and collectors alike. Explore, play, and shop safely.
           </p>
