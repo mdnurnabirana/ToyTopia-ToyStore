@@ -52,13 +52,19 @@ const Navbar = () => {
 
         <nav className="hidden sm:flex gap-8 font-semibold text-primary list-none">
           <li>
-            <NavLink to="/">Home</NavLink>
+            <NavLink to="/" className={({ isActive }) =>
+              isActive ? "text-[#FFB5A7]" : "text-primary"
+            }>Home</NavLink>
           </li>
           <li>
-            <NavLink to="/private/all-toys">All Toys</NavLink>
+            <NavLink to="/private/all-toys" className={({ isActive }) =>
+              isActive ? "text-[#FFB5A7]" : "text-primary"
+            }>All Toys</NavLink>
           </li>
           <li>
-            <NavLink to="/private/profile">My Profile</NavLink>
+            <NavLink to="/private/profile" className={({ isActive }) =>
+              isActive ? "text-[#FFB5A7]" : "text-primary"
+            }>My Profile</NavLink>
           </li>
         </nav>
 
@@ -110,17 +116,35 @@ const Navbar = () => {
         }`}
       >
         <li>
-          <NavLink to="/" onClick={toggleMenu}>
+          <NavLink
+            to="/"
+            onClick={toggleMenu}
+            className={({ isActive }) =>
+              isActive ? "text-[#FFB5A7]" : "text-primary"
+            }
+          >
             Home
           </NavLink>
         </li>
         <li>
-          <NavLink to="/private/all-toys" onClick={toggleMenu}>
+          <NavLink
+            to="/private/all-toys"
+            onClick={toggleMenu}
+            className={({ isActive }) =>
+              isActive ? "text-[#FFB5A7]" : "text-primary"
+            }
+          >
             All Toys
           </NavLink>
         </li>
         <li>
-          <NavLink to="/private/profile" onClick={toggleMenu}>
+          <NavLink
+            to="/private/profile"
+            onClick={toggleMenu}
+            className={({ isActive }) =>
+              isActive ? "text-[#FFB5A7]" : "text-primary"
+            }
+          >
             My Profile
           </NavLink>
         </li>
