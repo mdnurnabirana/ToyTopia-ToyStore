@@ -4,12 +4,22 @@ import Error from "../components/Error";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AuthLayout from "../layouts/AuthLayout";
+import PrivateRoute from "../privateRoute/PrivateRoute";
+import Profile from "../pages/Profile";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: HomeLayout,
     errorElement: <Error></Error>,
+  },
+  {
+    path: "/profile",
+    element: (
+      <PrivateRoute>
+        <Profile />
+      </PrivateRoute>
+    ),
   },
   {
     path: "/auth",

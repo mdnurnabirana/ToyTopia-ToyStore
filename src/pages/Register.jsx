@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { updateProfile } from "firebase/auth";
 
 const Register = () => {
-  const { createUser,  } = useContext(AuthContext);
+  const { createUser } = useContext(AuthContext);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
@@ -66,84 +66,87 @@ const Register = () => {
   };
 
   return (
-    <div className="max-w-11/12 mx-auto min-h-screen flex flex-col justify-center items-center">
-      <img
-        src={logo}
-        alt="ToyTopia Logo"
-        className="object-contain h-24 w-fit mb-6"
-      />
-      <h1 className="text-center text-4xl sm:text-5xl text-primary font-bold mb-8">
-        Create Account
-      </h1>
-
-      <form
-        className="flex flex-col bg-primary p-8 rounded-2xl shadow-lg gap-6 w-full max-w-md"
-        onSubmit={handleSignUp}
-      >
-        <input
-          className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
-          type="text"
-          placeholder="Full Name"
-          required
-          name="name"
+    <>
+      <title>ToyTopia - Register</title>
+      <div className="max-w-11/12 mx-auto min-h-screen flex flex-col justify-center items-center">
+        <img
+          src={logo}
+          alt="ToyTopia Logo"
+          className="object-contain h-24 w-fit mb-6"
         />
+        <h1 className="text-center text-4xl sm:text-5xl text-primary font-bold mb-8">
+          Create Account
+        </h1>
 
-        <input
-          className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
-          type="email"
-          placeholder="Your Email"
-          required
-          name="email"
-        />
-
-        <input
-          className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
-          type="text"
-          placeholder="Photo URL"
-          name="photo"
-        />
-
-        <div className="relative">
-          <input
-            className="outline-none border-b-2 border-gray-400 bg-transparent p-2 w-full text-primary placeholder:text-gray-500"
-            type={showPassword ? "text" : "password"}
-            placeholder="Password"
-            required
-            name="password"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 top-2 text-gray-600 hover:text-primary"
-          >
-            {showPassword ? (
-              <AiOutlineEyeInvisible size={22} />
-            ) : (
-              <AiOutlineEye size={22} />
-            )}
-          </button>
-        </div>
-
-        <button
-          type="submit"
-          className="btn-secondary text-white font-semibold py-2 px-6 rounded-full hover:bg-[var(--color-btn-primary)] transition-all"
+        <form
+          className="flex flex-col bg-primary p-8 rounded-2xl shadow-lg gap-6 w-full max-w-md"
+          onSubmit={handleSignUp}
         >
-          Register
-        </button>
+          <input
+            className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
+            type="text"
+            placeholder="Full Name"
+            required
+            name="name"
+          />
 
-        {error && <p className="text-red-600 text-center text-sm">{error}</p>}
+          <input
+            className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
+            type="email"
+            placeholder="Your Email"
+            required
+            name="email"
+          />
 
-        <p className="text-center text-secondary text-sm">
-          Already have an account?{" "}
-          <Link
-            to="/auth/login"
-            className="text-blue-600 font-semibold hover:underline"
+          <input
+            className="outline-none border-b-2 border-gray-400 bg-transparent p-2 text-primary placeholder:text-gray-500"
+            type="text"
+            placeholder="Photo URL"
+            name="photo"
+          />
+
+          <div className="relative">
+            <input
+              className="outline-none border-b-2 border-gray-400 bg-transparent p-2 w-full text-primary placeholder:text-gray-500"
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              required
+              name="password"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-2 top-2 text-gray-600 hover:text-primary"
+            >
+              {showPassword ? (
+                <AiOutlineEyeInvisible size={22} />
+              ) : (
+                <AiOutlineEye size={22} />
+              )}
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            className="btn-secondary text-white font-semibold py-2 px-6 rounded-full hover:bg-[var(--color-btn-primary)] transition-all"
           >
-            Login Now
-          </Link>
-        </p>
-      </form>
-    </div>
+            Register
+          </button>
+
+          {error && <p className="text-red-600 text-center text-sm">{error}</p>}
+
+          <p className="text-center text-secondary text-sm">
+            Already have an account?{" "}
+            <Link
+              to="/auth/login"
+              className="text-blue-600 font-semibold hover:underline"
+            >
+              Login Now
+            </Link>
+          </p>
+        </form>
+      </div>
+    </>
   );
 };
 
