@@ -3,6 +3,7 @@ import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
 import ToysCard from "../components/ToysCard";
 import { toast } from "react-toastify";
 import { useState } from "react";
+import NotFound from "../components/NotFound";
 
 const ToyDetail = () => {
   const { id } = useParams();
@@ -11,7 +12,7 @@ const ToyDetail = () => {
   const toy = toyData.find((toy) => toy.toyId == id);
 
   if (!toy)
-    return <p className="text-secondary text-center mt-10">Toy not found!</p>;
+    return <NotFound></NotFound>
 
   const {
     toyName,
