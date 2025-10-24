@@ -1,6 +1,7 @@
 import React, { useState, useContext } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import { toast } from "react-toastify";
+import avatar from "../assets/avatar.png"
 
 const Profile = () => {
   const { user, updateUserProfile } = useContext(AuthContext);
@@ -73,7 +74,7 @@ const Profile = () => {
       <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 min-h-100">
         <div className="flex flex-col items-center">
           <img
-            src={user.photoURL}
+            src={user.photoURL || avatar} 
             alt={user.displayName}
             className="w-32 h-32 rounded-full border-2 border-secondary mb-4"
           />
@@ -185,7 +186,7 @@ const Profile = () => {
                 Email: {user.email}
               </h2>
               <h3 className="text-lg text-secondary">
-                Photo URL: {user.photoURL}
+                Photo URL: {user.photoURL || "null"} 
               </h3>
             </div>
           )}
