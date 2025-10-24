@@ -1,16 +1,69 @@
-# React + Vite
+# 🧸 ToyTopia – A Local Kids Toy Store Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
+## 🌐 Live Demo
+[https://toytopia-kids-shop.netlify.app](https://toytopia-kids-shop.netlify.app)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![ToyTopia Full Page](src/assets/webPage1.png)
 
-## React Compiler
+## 🚀 Project Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**ToyTopia** is a vibrant and playful online marketplace for kids' toys. The platform encourages families to discover and support local toy sellers while providing an engaging and user-friendly experience. Users can log in, browse toys, view detailed information, leave feedback or ratings, and explore a curated selection of popular and featured toys.
 
-## Expanding the ESLint configuration
+This project demonstrates skills in **React**, **Firebase authentication**, **responsive design**, and dynamic front-end development.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🎨 Project Theme
+
+A lively, colorful, and interactive platform for kids’ toys, focusing on:
+
+* User engagement and accessibility
+* Seamless navigation and intuitive UI
+* Secure login and protected routes
+* Highlighting local toy sellers
+
+---
+
+## 🛠 Key Features
+
+* **Responsive Layout** – Works flawlessly on mobile, tablet, and desktop.
+* **Navbar & Footer** – Present on all pages; displays user info when logged in.
+* **Home Page Sections**:
+
+  * Slider with at least 3 slides (Swiper/Daisy UI)
+  * Popular Toys displayed from JSON data
+  * Extra sections for Frequently Asked Questions (FAQ)
+  * All Toys page & related product details page
+  * Two additional custom sections to enhance user engagement
+  * Not Found (404) page for invalid routes
+* **Authentication** –
+
+  * Email/Password login and registration
+  * Google OAuth login
+  * Password validation (uppercase, lowercase, min. 6 characters)
+  * Forgot password functionality
+* **Profile Page** – Protected route allowing users to view and edit their name and photo
+* **Extra Private Route** – Adds meaningful, protected content for logged-in users
+* **Dynamic Page Titles** – Updates based on route
+
+---
+
+## 💻 Tech Stack
+
+* **Frontend**: React, Tailwind CSS
+* **Animations / UI**: Swiper.js, Marquee library, React Icons
+* **Authentication & Backend**: Firebase (Auth & Firestore)
+* **Other Tools**: NPM packages for toast notifications, sliders, and form validation
+
+---
+
+## 📝 Author
+
+**Md Nurnabi Rana**
+* Email: [mdnurnabirana.cse@gmail.com](mailto:mdnurnabirana.cse@gmail.com)
+* GitHub: [https://github.com/mdnurnabirana](https://github.com/mdnurnabirana)
+
+---
