@@ -21,29 +21,50 @@ const Profile = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!formData.displayName) {
+    const { displayName, photoURL, email, password } = formData;
+
+    if (!displayName) {
       setError("Name cannot be empty");
       toast.error("Name cannot be empty");
       return;
     }
 
-    try {
-      await updateUserProfile({
-        displayName: formData.displayName,
-        photoURL: formData.photoURL,
-        email: !isGoogleUser ? formData.email : undefined,
-        password: !isGoogleUser ? formData.password : undefined,
-      });
-      toast.success("Profile updated successfully!");
-      setIsEditing(false);
-      setError("");
-    } catch (err) {
-      setError(err.message || "Failed to update profile");
-      toast.error(err.message || "Failed to update profile");
+    if (!isGoogleUser && password) {
+      if (password.length < 6) {
+        setError("Password must be at least 6 characters long.");
+        toast.error("Password must be at least 6 characters long.");
+        return;
+      }
+      if (!/[A-Z]/.test(password)) {
+        setError("Password must include at least one uppercase letter.");
+        toast.error("Password must include at least one uppercase letter.");
+        return;
+      }
+      if (!/[a-z]/.test(password)) {
+        setError("Password must include at least one lowercase letter.");
+        toast.error("Password must include at least one lowercase letter.");
+        return;
+      }
     }
+
+    updateUserProfile({
+      displayName,
+      photoURL,
+      email: !isGoogleUser ? email : undefined,
+      password: !isGoogleUser ? password : undefined,
+    })
+      .then(() => {
+        toast.success("Profile updated successfully!");
+        setIsEditing(false);
+        setError("");
+      })
+      .catch((err) => {
+        setError(err.message || "Failed to update profile");
+        toast.error(err.message || "Failed to update profile");
+      });
   };
 
   return (
