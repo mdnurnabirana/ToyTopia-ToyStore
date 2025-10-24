@@ -13,12 +13,12 @@ const ToysCard = ({ toy }) => {
     subCategory,
   } = toy;
 
-  const previewWords = 15;
-  const words = description.split(" ");
-  const preview =
-    words.length > previewWords
-      ? words.slice(0, previewWords).join(" ") + "..."
-      : description;
+  // const previewWords = 15;
+  // const words = description.split(" ");
+  // const preview =
+  //   words.length > previewWords
+  //     ? words.slice(0, previewWords).join(" ") + "..."
+  //     : description;
 
   return (
     <div className="bg-primary rounded-lg shadow-md p-4 relative">
@@ -46,7 +46,7 @@ const ToysCard = ({ toy }) => {
 
       <div className="flex justify-between mt-4">
         <h1 className="font-bold text-2xl">{toyName}</h1>
-        <p className="btn-secondary font-semibold px-4 py-1 rounded-full">
+        <p className="btn-secondary font-semibold px-3 sm:px-4 py-1 rounded-full">
           Quantity: {availableQuantity}
         </p>
       </div>
@@ -55,27 +55,29 @@ const ToysCard = ({ toy }) => {
         Price: $<span>{price}</span>
       </p>
 
-      <p className="font-regular text-secondary text-sm mt-2">
-        {preview}{" "}
-        {words.length > previewWords && (
-          <Link to={`/private/toy-detail/${toy.toyId}`} className="text-secondary underline underline-offset-4">
-            View More
-          </Link>
-        )}
+      <p className="font-regular text-secondary text-sm mt-2 line-clamp-1">
+        {description}
       </p>
 
-      <div className="flex mt-2 text-yellow-400">
-        {[0, 1, 2, 3, 4].map((i) =>
-          rating > i ? (
-            rating - i >= 1 ? (
-              <FaStar key={i} />
+      <div className="flex justify-between items-center mt-4">
+        <div className="flex mt-2 text-yellow-400">
+          {[0, 1, 2, 3, 4].map((i) =>
+            rating > i ? (
+              rating - i >= 1 ? (
+                <FaStar key={i} />
+              ) : (
+                <FaStarHalfAlt key={i} />
+              )
             ) : (
-              <FaStarHalfAlt key={i} />
+              <FaRegStar key={i} />
             )
-          ) : (
-            <FaRegStar key={i} />
-          )
-        )}
+          )}
+        </div>
+        <button className="font-semibold btn-primary px-3 py-1 rounded-full">
+          <Link to={`/private/toy-detail/${toyId}`} className=" text-secondary">
+            View More
+          </Link>
+        </button>
       </div>
     </div>
   );
