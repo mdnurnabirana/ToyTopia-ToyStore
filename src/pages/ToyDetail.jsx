@@ -48,7 +48,7 @@ const ToyDetail = () => {
     <>
       <title>ToyTopia - {toyName}</title>
 
-      <section className="max-w-11/12 mx-auto bg-primary text-primary rounded-xl shadow-lg p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-8">
+      <section className="max-w-5xl mx-auto bg-primary text-primary rounded-xl shadow-lg p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-8">
         <div className="col-span-1 flex justify-center items-center md:items-start">
           <img
             src={pictureURL}

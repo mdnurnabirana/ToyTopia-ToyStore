@@ -71,7 +71,7 @@ const Profile = () => {
   return (
     <>
       <title>ToyTopia - User Profile</title>
-      <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 min-h-100">
+      <section className="max-w-4xl mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 min-h-100">
         <div className="flex flex-col items-center">
           <img
             referrerPolicy="no-referrer"

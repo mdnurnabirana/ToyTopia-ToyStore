@@ -46,7 +46,7 @@ const Navbar = () => {
           </button>
           <Link to="/">
             <figure>
-              <img src={logo} alt="ToyTopia Logo" className="h-14" />
+              <img  src={logo} alt="ToyTopia Logo" className="h-14" />
             </figure>
           </Link>
         </div>
@@ -90,6 +90,7 @@ const Navbar = () => {
               <div className="relative group">
                 {!loading && (
                   <img
+                     referrerPolicy="no-referrer"
                     src={user?.photoURL || avatar}
                     alt={user.displayName || "User"}
                     onError={(e) => (e.currentTarget.src = avatar)}

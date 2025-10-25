@@ -37,16 +37,6 @@ const AuthProvider = ({ children }) => {
     return signOut(auth);
   };
 
-  const isValidUrl = (url) => {
-    if (!url) return true; 
-    try {
-      new URL(url);
-      return /\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(url); 
-    } catch {
-      return false;
-    }
-  };
-
   const updateUserProfile = async ({
     displayName,
     photoURL,
@@ -55,10 +45,6 @@ const AuthProvider = ({ children }) => {
   }) => {
     if (!auth.currentUser)
       return Promise.reject(new Error("No user logged in"));
-
-    if (photoURL && !isValidUrl(photoURL)) {
-      return Promise.reject(new Error("Invalid photo URL"));
-    }
 
     const user = auth.currentUser;
     const isGoogleUser = user.providerData.some(
