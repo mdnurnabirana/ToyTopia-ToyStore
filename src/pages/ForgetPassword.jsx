@@ -9,23 +9,41 @@ const ForgetPassword = () => {
   const location = useLocation();
   const prefilledEmail = location.state?.email || "";
   const [email, setEmail] = useState(prefilledEmail);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleResetPassword = (e) => {
     e.preventDefault();
 
+    if (!email) {
+      setErrorMsg("Please enter an email address.");
+      toast.error("Please enter an email address.");
+      return;
+    }
+
     resetPassword(email)
       .then(() => {
         toast.success(
-          `Password reset link sent to your email. Check your inbox / spam box!`
+          "Password reset link sent to your email. Check your inbox or spam!"
         );
-        setEmail(""); 
+        setEmail("");
+        setErrorMsg("");
+        setTimeout(() => {
+          window.location.href = "https://mail.google.com/mail/";
+        }, 2000); 
       })
       .catch((err) => {
-        let msg = "Something went wrong. Try again.";
-        if (err.code === "auth/user-not-found")
-          msg = "No account found with this email.";
-        else if (err.code === "auth/invalid-email")
-          msg = "Invalid email format.";
+        let msg;
+        switch (err.code) {
+          case "auth/invalid-email":
+            msg = "Invalid email format.";
+            break;
+          case "auth/user-not-found":
+            msg = "No user found with this email.";
+            break;
+          default:
+            msg = "Something went wrong. Try again.";
+        }
+        setErrorMsg(msg);
         toast.error(msg);
       });
   };
@@ -66,6 +84,8 @@ const ForgetPassword = () => {
           >
             Reset Password
           </button>
+
+          {errorMsg && <p className="text-red-600 text-center text-sm">{errorMsg}</p>}
 
           <p className="text-center text-secondary text-sm mt-4">
             Remembered your password?{" "}
