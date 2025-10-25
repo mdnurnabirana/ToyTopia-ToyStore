@@ -1,15 +1,15 @@
 import React, { useState, useContext } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import { toast } from "react-toastify";
-import avatar from "../assets/avatar.png"
+import avatar from "../assets/avatar.png";
 
 const Profile = () => {
   const { user, updateUserProfile } = useContext(AuthContext);
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
-    displayName: user.displayName || "",
-    photoURL: user.photoURL || "",
-    email: user.email || "",
+    displayName: user?.displayName || "",
+    photoURL: user?.photoURL || "",
+    email: user?.email || "",
     password: "",
   });
   const [error, setError] = useState("");
@@ -73,9 +73,9 @@ const Profile = () => {
       <title>ToyTopia - User Profile</title>
       <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 min-h-100">
         <div className="flex flex-col items-center">
-          <img
-            src={user.photoURL || avatar} 
-            alt={user.displayName}
+          <img referrerPolicy="no-referrer"
+            src={user.photoURL || avatar}
+            alt={user.displayName || "User"}
             className="w-32 h-32 rounded-full border-2 border-secondary mb-4"
           />
           {!isEditing && (
@@ -180,13 +180,13 @@ const Profile = () => {
           ) : (
             <div className="space-y-2">
               <h1 className="text-xl text-secondary font-semibold">
-                Name: {user.displayName}
+                Name: {user.displayName || "N/A"}
               </h1>
               <h2 className="text-lg text-secondary line-clamp-1">
-                Email: {user.email}
+                Email: {user.email || "N/A"}
               </h2>
               <h3 className="text-lg text-secondary">
-                Photo URL: {user.photoURL || "null"} 
+                Photo URL: {user.photoURL || "null"}
               </h3>
             </div>
           )}

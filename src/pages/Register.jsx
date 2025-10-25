@@ -1,15 +1,25 @@
 import { useContext, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router"; 
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import logo from "../assets/ToyTopiaLogo.png";
 import { AuthContext } from "../provider/AuthProvider";
 import { toast } from "react-toastify";
-import { updateProfile } from "firebase/auth";
 
 const Register = () => {
-  const { createUser } = useContext(AuthContext);
+  const { createUser, updateUserProfile, logOut } = useContext(AuthContext);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate(); 
+
+  const isValidUrl = (url) => {
+    if (!url) return true; 
+    try {
+      new URL(url);
+      return /\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(url);
+    } catch {
+      return false;
+    }
+  };
 
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -37,20 +47,33 @@ const Register = () => {
       return;
     }
 
+    if (photo && !isValidUrl(photo)) {
+      setError("Please provide a valid image URL (jpg, png, gif, etc.)");
+      toast.error("Please provide a valid image URL (jpg, png, gif, etc.)");
+      return;
+    }
+
     createUser(email, password)
       .then((result) => {
         const user = result.user;
 
-        updateProfile(user, {
-          displayName: name,
-          photoURL: photo,
-        })
+        updateUserProfile({ displayName: name, photoURL: photo })
           .then(() => {
-            toast.success("Registration Successful!");
-            form.reset();
+            logOut()
+              .then(() => {
+                toast.success(
+                  "Registration successful! Please log in to continue."
+                );
+                form.reset();
+                navigate("/auth/login"); 
+              })
+              .catch(() => {
+                toast.error("Failed to log out. Please try logging in.");
+              });
           })
-          .catch(() => {
-            toast.error("Profile update failed. Try again!");
+          .catch((error) => {
+            toast.error("Profile update failed: " + error.message);
+            setError("Profile update failed: " + error.message);
           });
       })
       .catch((error) => {

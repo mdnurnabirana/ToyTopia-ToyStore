@@ -13,7 +13,6 @@ import {
   sendPasswordResetEmail,
 } from "firebase/auth";
 import { app } from "../firebase/firebase.config";
-import { toast } from "react-toastify";
 
 export const AuthContext = createContext();
 const auth = getAuth(app);
@@ -38,13 +37,15 @@ const AuthProvider = ({ children }) => {
     return signOut(auth);
   };
 
-  // const updateUserProfile = (name, photoURL) => {
-  //   if (!auth.currentUser) return;
-  //   return updateProfile(auth.currentUser, {
-  //     displayName: name,
-  //     photoURL: photoURL,
-  //   });
-  // };
+  const isValidUrl = (url) => {
+    if (!url) return true; 
+    try {
+      new URL(url);
+      return /\.(jpg|jpeg|png|gif|bmp|webp)$/i.test(url); 
+    } catch {
+      return false;
+    }
+  };
 
   const updateUserProfile = async ({
     displayName,
@@ -54,6 +55,10 @@ const AuthProvider = ({ children }) => {
   }) => {
     if (!auth.currentUser)
       return Promise.reject(new Error("No user logged in"));
+
+    if (photoURL && !isValidUrl(photoURL)) {
+      return Promise.reject(new Error("Invalid photo URL"));
+    }
 
     const user = auth.currentUser;
     const isGoogleUser = user.providerData.some(
@@ -106,7 +111,7 @@ const AuthProvider = ({ children }) => {
     signInUser,
     logOut,
     signInWithGoogle,
-    resetPassword
+    resetPassword,
   };
 
   return (
