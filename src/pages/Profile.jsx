@@ -73,7 +73,8 @@ const Profile = () => {
       <title>ToyTopia - User Profile</title>
       <section className="max-w-11/12 mx-auto bg-primary rounded-xl shadow-md p-6 mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 min-h-100">
         <div className="flex flex-col items-center">
-          <img referrerPolicy="no-referrer"
+          <img
+            referrerPolicy="no-referrer"
             src={user.photoURL || avatar}
             alt={user.displayName || "User"}
             className="w-32 h-32 rounded-full border-2 border-secondary mb-4"
@@ -185,7 +186,7 @@ const Profile = () => {
               <h2 className="text-lg text-secondary line-clamp-1">
                 Email: {user.email || "N/A"}
               </h2>
-              <h3 className="text-lg text-secondary">
+              <h3 className="text-lg text-secondary whitespace-nowrap overflow-hidden text-ellipsis">
                 Photo URL: {user.photoURL || "null"}
               </h3>
             </div>
